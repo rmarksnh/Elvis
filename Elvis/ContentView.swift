@@ -8,13 +8,44 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var message = ""
+    @State private var symbol = ""
     var body: some View {
+        
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("What's so Funny 'Bout")
+            Spacer()
+            Image(systemName: symbol)
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(.black)
+                .fontWeight(.light)
+                .frame(width: 300, height: 300)
+                
+            Text(message)
+            Spacer()
+            HStack {
+                Button("Peace") {
+                    symbol = "peacesign"
+                    message = "Peace"
+                }
+                Button("Love") {
+                    symbol = "heart"
+                    message = "Love"
+                }
+                Button("Understanding") {
+                    symbol = "lightbulb"
+                    message = "Understanding"
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .font(.subheadline)
+            .foregroundStyle(.white)
+            .tint(.purple)
         }
+        .font(.largeTitle)
+        .fontWeight(.black)
+        .foregroundStyle(.purple)
         .padding()
     }
 }
